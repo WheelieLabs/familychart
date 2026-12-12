@@ -244,6 +244,8 @@ See [`.env.local.example`](.env.local.example) for commented defaults. Summary b
 | `FC_SMTP_USER` | Optional | SMTP auth username. |
 | `FC_SMTP_PASSWORD` | Optional | SMTP auth password. |
 | `FC_SMTP_TLS` | Optional | Use TLS for the SMTP connection. |
+| `FC_MAIL_RELAY_ADDRESS` | Platform-supplied | Sender mailbox the hosting platform's mail relay lets this instance send as, mapped in [`app-manifest.json`](app-manifest.json). When this and `FC_MAIL_RELAY_TOKEN` are both set, all outbound email goes through the platform relay instead of Graph or SMTP; the relay sets the instance name as display name and the support Reply-To. A Cc the caller set is included on that request, and omitted when they did not. Graph and SMTP still receive that Cc when the relay settings are absent. Mail the relay cannot take yet is queued in `mail-relay-queue.json` beside the database and retried with backoff, so it survives a restart. An `http` or `https` value is the relay base URL instead of the mailbox (the conformance suite sets it that way); the message is posted to `{that URL}/send`. `POST /mail-probe` is how that suite asks for one message; it answers 404 unless the value is such a URL. It is not a customer feature. Self-hosters leave the variable unset. |
+| `FC_MAIL_RELAY_TOKEN` | Platform-supplied | This instance's bearer token for the mail relay, platform-injected alongside `FC_MAIL_RELAY_ADDRESS`. Read at each send, so a regenerated token takes effect for queued mail too. Never logged or written to the queue. Self-hosters leave it unset. |
 
 </details>
 
@@ -295,7 +297,7 @@ An Entra user whose OID matches `people.account_uid` gets read/write access for 
 > [!IMPORTANT]
 > The app is typically deployed behind a reverse proxy that terminates TLS. Set `BEHIND_REVERSE_PROXY=true` (and `TRUST_PROXY_DEPTH` to the number of trusted hops — default `1`, use `2` for Cloudflare → nginx chains). The proxy must **append** the connecting address to `X-Forwarded-For` (nginx: `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`).
 
-- Health check: `GET /api/health` (database connectivity). `200` = ready; in `keyserver` encryption mode, `503` means the database is up but the keyserver is unreachable (still counts as container-live — see the encryption runbook's "Keyserver outage" section).
+- Health check: `GET /api/health` (database connectivity). `200` = ready; in `keyserver` encryption mode, `503` means the instance is live but degraded because the keyserver is unreachable (still counts as container-live — see the encryption runbook's "Keyserver outage" section). At boot, the instance keeps retrying both key unwraps and serves a **Waiting for the key server** page until it can unlock the database; it becomes ready without a restart. Keyserver rejections (`401`, `403`, or `422`) exit the process immediately.
 - The SQLite schema is defined in `applyBaselineSchema()` in application code — the live 1.0.0 schema, applied idempotently on every boot. On startup the app also seeds observation type catalogue rows and runs the numbered migrations added after 1.0.0 (`schema_migrations`; the first is `018`). There is no long migration history maintained for pre-1.0.0 databases.
 - Photos are stored at `<DB_PATH_DIR>/uploads/people/` and served via `/api/uploads/[filename]`. When `FC_ENCRYPTION_MODE` is `env` or `keyserver`, uploads are AES-256-GCM encrypted at rest (separate file key: `FC_FILE_KEY` / `FILE_WRAPPED_KEY`). A plaintext file already on disk is not encrypted at boot and is not served while encryption is on. Admins can inspect orphans under **Administration → Files**, which has a Photos tab and an Attachments tab (test result reports under `uploads/test-results/`) showing total space used, space per person, orphaned files (purgeable) and referenced files missing on disk.
 - Push reminders require VAPID keys and a cron trigger (`CRON_MODE=internal` or external `GET /api/cron`).
@@ -308,7 +310,18 @@ FamilyChart has no in-app backup, snapshot or undo tool. Instance data lives on 
 
 ### What to back up
 
-Copy the entire data directory while the database is in a consistent state. The simplest approach is to stop the app or container, copy the directory, then start again. If the instance must stay running, use [SQLite's online backup API](https://www.sqlite.org/backup.html) (or an equivalent) for the database file and copy `uploads/` at roughly the same time. Keep copies **off the machine** that runs the instance.
+Copy the entire data directory while the database is in a consistent state. The simplest approach is to stop the app or container, copy the directory, then start again. If the instance must stay running, use the backup command below (or [SQLite's online backup API](https://www.sqlite.org/backup.html) or an equivalent) for the database file and copy `uploads/` at roughly the same time. Keep copies **off the machine** that runs the instance.
+
+### Backup and integrity-check commands
+
+The image ships two operator commands. Run them inside the container (`docker exec <container> /app/fc-backup`). They read the same `DB_PATH`, `FC_ENCRYPTION_MODE` and key variables as the app, so they work in every encryption mode and never print the key. The exit status is the result: `0` means success, anything else means failure. In `keyserver` mode they give up after a few seconds if the key server cannot be reached, rather than waiting the way the app does at boot.
+
+| Command | What it does |
+|---|---|
+| `/app/fc-backup` | Writes a consistent copy of the database to `.backup-staging/` beside it (`/app/data/.backup-staging/familychart.db` by default) while the app keeps running. The copy is encrypted under the same key as the live database. Each run empties the folder first, so a failed run leaves it empty rather than holding an older copy. It copies the database only; copy `uploads/` yourself. |
+| `/app/fc-integrity-check` | Opens the database at `DB_PATH` with the app's key handling and runs SQLite's integrity check. Exits `0` only if the database passes. Point `DB_PATH` at a staged or restored copy to check a backup before relying on it. |
+
+These are the entrypoints the managed hosting platform uses for its scheduled backups. They do not add an in-app backup or restore screen. In development: `npm run fc-backup` and `npm run fc-integrity-check`.
 
 ### Encryption modes
 

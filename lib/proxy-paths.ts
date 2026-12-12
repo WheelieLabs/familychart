@@ -1,10 +1,30 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /**
+ * Prefixes the proxy matches only so it can serve the key-server waiting page.
+ * Outside that wait they skip the auth proxy entirely, exactly as if the matcher
+ * excluded them; each route enforces its own auth where it needs any. Prefix
+ * semantics mirror the matcher's negative lookahead.
+ */
+const AUTH_PROXY_EXEMPT_PREFIXES = [
+  "/api/auth",
+  "/api/setup",
+  "/api/version",
+  "/api/push/vapid-public-key",
+  "/api/cron",
+  "/login",
+  "/denied",
+] as const
+
+export function isAuthProxyExempt(pathname: string): boolean {
+  return AUTH_PROXY_EXEMPT_PREFIXES.some((prefix) => pathname.startsWith(prefix))
+}
+
+/**
  * Pages (and their unauthenticated API routes) the auth proxy allows without a session.
  *
- * `/login` and `/denied` are excluded from the proxy matcher entirely, as is all of
- * `/api/auth/*` (see `proxy.ts`'s `config.matcher`) — that's how the managed-admin
+ * `/login` and `/denied` skip the auth proxy entirely, as does all of `/api/auth/*`
+ * (see `isAuthProxyExempt` above) — that's how the managed-admin
  * reset-password API route avoids the proxy's session gate. The invite-accept API
  * lives under `/api/accounts/invites/`, which is *not* broadly exempt (most of that
  * tree is admin-only), so its accept endpoint needs its own explicit entry here

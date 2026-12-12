@@ -1,20 +1,8 @@
 export async function register() {
+  // Keep every Node-only import behind this guard: Turbopack builds an Edge
+  // instrumentation bundle too, and only code inside the guard is eliminated.
   if (process.env.NEXT_RUNTIME === "nodejs") {
-    const { acquireDbKey } = await import("./lib/encryption/db-key")
-    await acquireDbKey()
-
-    const { acquireFileKey } = await import("./lib/encryption/file-key")
-    await acquireFileKey()
-
-    const { getDb } = await import("./lib/db")
-    getDb()
-
-    if (process.env.CRON_MODE === "internal") {
-      const { initInternalCron } = await import("./lib/cron")
-      initInternalCron()
-    }
-
-    const { emitHealthyBootSignal } = await import("./lib/ops-health-log")
-    emitHealthyBootSignal()
+    const { registerNode } = await import("./instrumentation-node")
+    await registerNode()
   }
 }

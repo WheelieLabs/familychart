@@ -13,7 +13,7 @@ import { SETTING_LOCALE_DEFAULT_TIMEZONE } from "@/lib/settings/registry"
 import type { AdminResolvedSetting } from "@/lib/settings/resolver"
 import { getDeviceTimeZone } from "@/lib/date-format"
 import Badge from "@/components/ui/Badge"
-import Banner from "@/components/ui/Banner"
+import Banner, { type BannerKind } from "@/components/ui/Banner"
 import Button from "@/components/ui/Button"
 import { Input, Select } from "@/components/ui/controls"
 import FormField from "@/components/ui/FormField"
@@ -119,7 +119,7 @@ export default function RegistrySettingsPanel() {
   const [loading, setLoading] = useState(true)
   const [savingSection, setSavingSection] = useState<string | null>(null)
   const [testingEmail, setTestingEmail] = useState(false)
-  const [testEmailResult, setTestEmailResult] = useState<{ ok: boolean; text: string } | null>(null)
+  const [testEmailResult, setTestEmailResult] = useState<{ kind: BannerKind; text: string } | null>(null)
   const [saveErr, setSaveErr] = useState("")
   const [saveErrSection, setSaveErrSection] = useState<string | null>(null)
   const [managedOutboundEmail, setManagedOutboundEmail] = useState<{
@@ -222,11 +222,20 @@ export default function RegistrySettingsPanel() {
       const res = await fetch("/api/app-settings/test-email", { method: "POST" })
       const body = await res.json().catch(() => ({}))
       if (!res.ok) {
-        setTestEmailResult({ ok: false, text: typeof body.error === "string" ? body.error : "Test email failed." })
+        setTestEmailResult({ kind: "error", text: typeof body.error === "string" ? body.error : "Test email failed." })
+        return
+      }
+      if (body.queued === true) {
+        setTestEmailResult({
+          kind: "warning",
+          text: typeof body.message === "string"
+            ? body.message
+            : "The mail relay has not accepted this message yet. It will be retried.",
+        })
         return
       }
       setTestEmailResult({
-        ok: true,
+        kind: "success",
         text: typeof body.to === "string" ? `Test email sent to ${body.to}.` : "Test email sent.",
       })
     } finally {
@@ -242,7 +251,7 @@ export default function RegistrySettingsPanel() {
         </Button>
       </div>
       {testEmailResult && (
-        <Banner kind={testEmailResult.ok ? "success" : "error"} announced>{testEmailResult.text}</Banner>
+        <Banner kind={testEmailResult.kind} announced>{testEmailResult.text}</Banner>
       )}
     </div>
   )

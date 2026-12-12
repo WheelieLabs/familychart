@@ -70,4 +70,33 @@ describe("check-public-export-manifest.mjs", () => {
     const output = runCheck(dir)
     expect(output).toContain("check passed")
   })
+
+  it("fails on a stale nested manifest key", () => {
+    const dir = makeRepo(["README.md", ".github/ci.yml"])
+    writeFileSync(
+      join(dir, "public-export-manifest.json"),
+      JSON.stringify({
+        paths: {
+          "README.md": "public",
+          ".github": "public",
+          ".github/renamed-away.yml": { status: "excluded", label: "x" },
+        },
+      }),
+    )
+    try {
+      runCheck(dir)
+      throw new Error("expected failure")
+    } catch (err) {
+      expect((err as { stderr: Buffer }).stderr.toString()).toContain(".github/renamed-away.yml")
+    }
+  })
+
+  it("tolerates an absent key marked optional", () => {
+    const dir = makeRepo(["README.md"])
+    writeFileSync(
+      join(dir, "public-export-manifest.json"),
+      JSON.stringify({ paths: { "README.md": "public", "msg.txt": { status: "excluded-scanned", label: "x", optional: true } } }),
+    )
+    expect(runCheck(dir)).toContain("check passed")
+  })
 })

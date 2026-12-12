@@ -39,7 +39,7 @@ To export fully plaintext (`none`), use `toMode: "none"` instead — customer re
 ## Keyserver outage
 
 - **Running instances** keep the in-memory key; no immediate data loss.
-- **Restarts** fail closed until keyserver is reachable again.
+- **Restarts** keep retrying the database and file-key unwraps with capped exponential backoff. While waiting, FamilyChart stays live, serves a `503` **Waiting for the key server** page, and starts normally without a process restart when both unwraps succeed. A `401`, `403`, or `422` response is a hard rejection and exits the process instead of retrying.
 - App health in keyserver mode: `GET /api/health` includes `keyserver: "reachable" | "unreachable"`; `"unreachable"` returns HTTP `503` (`status: "degraded"`), not `200` — a platform can key off either the JSON field or the HTTP status for **alerting**. This is not a kill/restart signal: the Docker healthcheck (and any orchestrator) should treat `503` as container-live the same as `200`, since a running instance that already unwrapped its key keeps working through a keyserver blip and must not be restarted just because polling failed.
 
 ## Schema migrations

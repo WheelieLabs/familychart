@@ -1,4 +1,4 @@
-#!/usr/bin/env npx tsx
+#!/usr/bin/env node
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /**
@@ -11,7 +11,7 @@
  * depend on.
  *
  * Usage (inside the instance container):
- *   ADMIN_EMAIL=... ADMIN_PASSWORD=... node /app/fc-create-admin.cjs
+ *   ADMIN_EMAIL=... ADMIN_PASSWORD=... /app/fc-create-admin.cjs
  *
  * Prints a single JSON result line to stdout. Does not send email.
  */

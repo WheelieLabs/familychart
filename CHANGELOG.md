@@ -6,6 +6,29 @@ User-facing release notes for the in-app What's New screen live in [`WHATS_NEW.m
 
 ---
 
+## [1.1.12] - 2026-12-13
+
+### Changed
+- Dependencies: `next` and `eslint-config-next` 16.4.6 to 16.5.1, `nodemailer` 10.6.0 to 10.6.6 (dependency and override moved together), `pdfkit` 0.20.2 to 0.21.0, `read-excel-file` 9.3.17 to 9.3.26, `@zip.js/zip.js` 2.25.0 to 2.25.1. The `minimatch` override moved from 11.0.1 to 11.0.13, and transitive `cross-spawn` from 7.0.6 to 7.1.2, clearing the current high and critical advisories. Dev dependencies moved with them: `@axe-core/playwright` 4.14.0 to 4.14.1, `@playwright/test` 1.65.1 to 1.66.0, `@types/node` 24.19.2 to 24.19.5, `@types/react` 19.3.0 to 19.3.3, `eslint` 10.15.0 to 10.17.0, `eslint-plugin-react-x` 5.30.5 to 5.30.9, `jsdom` 31.0.1 to 31.2.0, `postcss` 8.5.33 to 8.5.35, `tsx` 4.23.15 to 4.23.16, `typescript-eslint` 8.73.0 to 8.75.0, `vitest` 5.1.1 to 5.1.2.
+
+## [1.1.11] - 2026-11-30
+
+### Added
+- Hosting platform conformance: the App Manifest declares the file key, and `POST /mail-probe` serves the conformance suite, only where the relay address is an `http` or `https` URL.
+
+### Changed
+- A key server that rejects the unwrap (401, 403 or 422) exits the process.
+- Queued relay mail backs off exponentially, 30 seconds doubling to an hour, including while the relay is unreachable.
+
+## [1.1.10] - 2026-11-27
+
+### Added
+- Hosting platform: the image carries FamilyChart's App Manifest, and `/app/fc-backup` and `/app/fc-integrity-check` produce a consistent database copy and an integrity result for the platform to archive and check.
+- Outbound mail can be sent through the platform relay, with a durable retry queue and an optional Cc.
+
+### Changed
+- Key-server mode stays up while the key server is unavailable and shows a waiting page. The backup and integrity-check commands bound that wait.
+
 ## [1.1.9] - 2026-11-19
 
 ### Changed

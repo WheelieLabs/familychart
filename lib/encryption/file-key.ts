@@ -7,6 +7,10 @@ const FILE_KEY_SYMBOL = Symbol.for("familychart.fileKey")
 
 type GlobalWithFileKey = typeof globalThis & { [key: symbol]: string | undefined }
 
+export interface FileKeyAcquisitionOptions {
+  onRetry?: () => void
+}
+
 function globalStore(): GlobalWithFileKey {
   return globalThis as GlobalWithFileKey
 }
@@ -43,12 +47,12 @@ export function __setFileKeyForTests(key: string | null): void {
   else storeFileKey(key)
 }
 
-async function unwrapFileKeyFromKeyserver(): Promise<string> {
+async function unwrapFileKeyFromKeyserver(options?: FileKeyAcquisitionOptions): Promise<string> {
   const wrappedKey = process.env.FILE_WRAPPED_KEY?.trim()
   if (!wrappedKey) {
     throw new Error("keyserver mode requires FILE_WRAPPED_KEY")
   }
-  return unwrapKeyFromKeyserver({ wrappedKey, label: "file" })
+  return unwrapKeyFromKeyserver({ wrappedKey, label: "file", onRetry: options?.onRetry })
 }
 
 function resolveEnvFileKey(): string {
@@ -59,7 +63,10 @@ function resolveEnvFileKey(): string {
   return key
 }
 
-async function acquireForMode(mode: EncryptionMode): Promise<void> {
+async function acquireForMode(
+  mode: EncryptionMode,
+  options?: FileKeyAcquisitionOptions,
+): Promise<void> {
   switch (mode) {
     case "none":
       clearFileKey()
@@ -68,7 +75,7 @@ async function acquireForMode(mode: EncryptionMode): Promise<void> {
       storeFileKey(resolveEnvFileKey())
       return
     case "keyserver":
-      storeFileKey(await unwrapFileKeyFromKeyserver())
+      storeFileKey(await unwrapFileKeyFromKeyserver(options))
       return
   }
 }
@@ -77,11 +84,11 @@ async function acquireForMode(mode: EncryptionMode): Promise<void> {
  * Acquire the file-at-rest passphrase at Node boot. Fail-closed on any error in
  * encryption-active modes (same gate as the DB key).
  */
-export async function acquireFileKey(): Promise<void> {
+export async function acquireFileKey(options?: FileKeyAcquisitionOptions): Promise<void> {
   const mode = getEncryptionMode()
   if (!encryptionActive(mode)) {
     clearFileKey()
     return
   }
-  await acquireForMode(mode)
+  await acquireForMode(mode, options)
 }

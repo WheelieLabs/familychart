@@ -47,6 +47,16 @@ export async function POST(request: Request) {
   }
 
   clearAuthFailures(rateKey)
+  if (result.queued) {
+    auditLog(db, session.user?.email, "TEST", "email", null, { ok: true, queued: true, to })
+    return NextResponse.json({
+      ok: true,
+      queued: true,
+      to,
+      message: "The mail relay has not accepted this message yet. It will be retried.",
+    })
+  }
+
   auditLog(db, session.user?.email, "TEST", "email", null, { ok: true, to })
   return NextResponse.json({ ok: true, to })
 }

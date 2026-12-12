@@ -7,10 +7,17 @@
  * that would leak into the public export. "excluded-scanned" paths are
  * stripped from the tree by prepare-public-export-tree.mjs but still get
  * scanned here because their content reaches the public repo some other
- * way (e.g. embedded in the orphan commit message) — see
+ * way (e.g. embedded in the public commit message) — see
  * .github/public-release-message.txt's manifest entry. Content-level
  * companion to check-public-export-manifest.mjs, which only validates path
  * classification — see docs/adr/0013-public-export-scope-manifest.md.
+ *
+ * Also flags links into the private dev repository
+ * (github.com/<owner>/familychart-dev), issue or pull-request URLs on any
+ * WheelieLabs repository (the public repo has its own numbering), and known
+ * secret shapes (GitHub tokens, private key headers, AWS access key ids, Slack
+ * tokens, Stripe live keys). The bare name familychart-dev is allowed. A line
+ * carrying an inline `leak-scan-allow: <reason>` comment is exempt.
  *
  * Excludes matches that look like quoted hex-color literals (`'#000'`,
  * `"#1a2b3c"`) or HTML numeric character references (`&#39;`, `&#160;`).
@@ -61,6 +68,21 @@ const BINARY_EXTENSIONS = new Set([
 // anchors (`#some-heading`) never match.
 const ISSUE_REF = /(?:\b[a-zA-Z][\w.-]{1,39})?#(\d{1,5})\b/g
 
+// Each entry: [label, pattern]. Secret findings are redacted when printed.
+const URL_PATTERNS = [
+  ["dev-repo link", /github\.com[/:][\w.-]+\/familychart-dev\b/gi],
+  ["WheelieLabs issue/PR URL", /\bWheelieLabs\/[\w.-]+\/(?:issues|pull)\/\d+/gi],
+]
+const SECRET_PATTERNS = [
+  ["GitHub token", /\bgh[pousr]_[A-Za-z0-9]{30,}/g],
+  ["GitHub fine-grained token", /\bgithub_pat_[A-Za-z0-9_]{22,}/g],
+  ["private key header", /-----BEGIN [A-Z ]*PRIVATE KEY-----/g],
+  ["AWS access key id", /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g],
+  ["Slack token", /\bxox[abposr]-[A-Za-z0-9-]{10,}/g],
+  ["Stripe live key", /\b[sr]k_live_[A-Za-z0-9]{16,}/g],
+]
+const ALLOW = /leak-scan-allow:\s*\S/
+
 const findings = []
 
 for (const file of publicFiles) {
@@ -75,6 +97,19 @@ for (const file of publicFiles) {
 
   const lines = content.split("\n")
   lines.forEach((line, idx) => {
+    if (ALLOW.test(line)) return
+    for (const [label, re] of URL_PATTERNS) {
+      for (const match of line.matchAll(re)) {
+        findings.push({ file, line: idx + 1, text: `${label}: ${match[0]}`, context: line.trim() })
+      }
+    }
+    for (const [label, re] of SECRET_PATTERNS) {
+      if (re.test(line)) {
+        re.lastIndex = 0
+        findings.push({ file, line: idx + 1, text: `${label} (redacted)`, context: "" })
+      }
+      re.lastIndex = 0
+    }
     for (const match of line.matchAll(ISSUE_REF)) {
       const start = match.index
       const end = start + match[0].length
@@ -91,12 +126,12 @@ for (const file of publicFiles) {
 
 if (findings.length > 0) {
   console.error("public-export leak check FAILED")
-  console.error("Issue-number or cross-repo tracker references found in public-classified paths:")
+  console.error("Issue-number, tracker, dev-repo link or secret-shaped content found in public-classified paths:")
   for (const f of findings) {
-    console.error(`  - ${f.file}:${f.line}: ${f.text}  (${f.context})`)
+    console.error(`  - ${f.file}:${f.line}: ${f.text}${f.context ? `  (${f.context})` : ""}`)
   }
   console.error(
-    "\nDrop the issue number/link — keep any useful prose context. " +
+    "\nDrop the issue number/link — keep any useful prose context. A deliberate exception takes an inline `leak-scan-allow: <reason>`. " +
       "See docs/adr/0013-public-export-scope-manifest.md.",
   )
   process.exit(1)

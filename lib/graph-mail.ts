@@ -76,7 +76,7 @@ async function getAccessToken(cfg: GraphMailConfig): Promise<string> {
 
 export async function sendGraphMail(
   cfg: GraphMailConfig,
-  opts: { to: string; subject: string; text: string; html?: string },
+  opts: { to: string; cc?: string; subject: string; text: string; html?: string },
 ): Promise<void> {
   const token = await getAccessToken(cfg)
 
@@ -98,6 +98,7 @@ export async function sendGraphMail(
           subject: opts.subject,
           body: { contentType: opts.html ? "HTML" : "Text", content: opts.html ?? opts.text },
           toRecipients: [{ emailAddress: { address: opts.to } }],
+          ...(opts.cc ? { ccRecipients: [{ emailAddress: { address: opts.cc } }] } : {}),
         },
         saveToSentItems: false,
       }),

@@ -4,8 +4,16 @@
     ".env.local.example": "public",
     ".gitattributes": "public",
     ".github": "public",
-    ".github/workflows/public-export-sync.yml": { "status": "excluded", "label": "internal release process — pointless on the mirror (references a secret that doesn't exist there)" },
-    ".github/public-release-message.txt": { "status": "excluded-scanned", "label": "maintainer-supplied public commit message for the next release — stripped from the mirror, but leak-scanned since its content becomes the public commit message" },
+    ".github/workflows/public-export-sync.yml": {
+      "status": "excluded",
+      "optional": true,
+      "label": "internal release process — pointless on the mirror (references a secret that doesn't exist there)"
+    },
+    ".github/public-release-message.txt": {
+      "status": "excluded-scanned",
+      "optional": true,
+      "label": "maintainer-supplied public commit message for the next release — stripped from the mirror, but leak-scanned since its content becomes the public commit message"
+    },
     ".gitignore": "public",
     "AGENTS.md": "public",
     "CHANGELOG.md": "public",
@@ -20,6 +28,7 @@
     "THIRD-PARTY-NOTICES.md": "public",
     "WHATS_NEW.md": "public",
     "app": "public",
+    "app-manifest.json": "public",
     "better-sqlite3-multiple-ciphers.d.ts": "public",
     "components": "public",
     "docker-compose.yml": "public",
@@ -28,6 +37,7 @@
     "e2e": "public",
     "eslint": "public",
     "eslint.config.mjs": "public",
+    "instrumentation-node.ts": "public",
     "instrumentation.ts": "public",
     "lib": "public",
     "next.config.ts": "public",

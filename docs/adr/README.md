@@ -35,6 +35,7 @@ Durable decisions for the FamilyChart app (`familychart-dev`). Supersede with a 
 | [0029](0029-dose-timing-and-missed.md) | Dose timing is stored per slot, and Missed is information, never an alert | Accepted — 1.1.0 |
 | [0030](0030-self-dose-and-hydration-notifications.md) | The recorder's own notifications update and clear, quietly where they can | Accepted — 1.1.0 |
 | [0043](0043-minimatch-11-override-clears-audit-gate.md) | Override `minimatch` to 11 to clear the release audit gate | Accepted — 1.1.5 |
+| [0044](0044-platform-backup-uses-vacuum-into.md) | The platform backup command copies the database with `VACUUM INTO` | Accepted |
 
 **Active implementation:** App UI Settings project (internal issue tracker).
 

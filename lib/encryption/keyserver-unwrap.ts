@@ -8,6 +8,10 @@
 import { logger } from "@/lib/logger"
 
 const RETRY_DELAYS_MS = [1000, 2000, 4000, 8000, 16000]
+/** Covers the response body too, so a server that stalls mid-reply still frees boot to retry. */
+const ATTEMPT_TIMEOUT_MS = 5000
+
+class NonRetryableUnwrapError extends Error {}
 
 export type UnwrapKeyLabel = "db" | "file"
 
@@ -23,6 +27,10 @@ export interface UnwrapKeyFromKeyserverOptions {
   fetcher?: UnwrapKeyFetcher
   /** Injectable for tests; production uses real delay. */
   sleep?: (ms: number) => Promise<void>
+  /** Called before each retry, so boot can expose its waiting state. */
+  onRetry?: () => void
+  /** Give up after this many retries. Unset means retry until the key server answers (app boot). */
+  maxRetries?: number
 }
 
 function labelPrefix(label: UnwrapKeyLabel): string {
@@ -76,8 +84,12 @@ export async function unwrapKeyFromKeyserver(
   const sleep = options.sleep ?? defaultSleep
   const prefix = labelPrefix(options.label)
 
-  let lastError: Error | null = null
-  for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
+  for (let attempt = 0; ; attempt++) {
+    const controller = new AbortController()
+    const timer = setTimeout(
+      () => controller.abort(new Error(`${prefix} timed out`)),
+      ATTEMPT_TIMEOUT_MS,
+    )
     try {
       const res = await fetcher(`${url.replace(/\/$/, "")}/unwrap`, {
         method: "POST",
@@ -86,40 +98,42 @@ export async function unwrapKeyFromKeyserver(
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ customer_id: customerId, wrapped_key: wrappedKey }),
+        signal: controller.signal,
       })
 
       if (res.status === 401 || res.status === 403 || res.status === 422) {
-        throw new Error(`${prefix} rejected (${res.status})`)
+        throw new NonRetryableUnwrapError(`${prefix} rejected (${res.status})`)
       }
 
       if (!res.ok) {
-        const body = await res.text().catch(() => "")
-        throw new Error(`${prefix} failed (${res.status}): ${body.slice(0, 200)}`)
+        throw new Error(`${prefix} failed (${res.status})`)
       }
 
       const data = (await res.json()) as { passphrase?: string }
       const passphrase = data.passphrase?.trim()
       if (!passphrase) {
-        throw new Error(`${prefix} returned empty passphrase`)
+        throw new NonRetryableUnwrapError(`${prefix} returned empty passphrase`)
       }
       return passphrase
     } catch (err) {
-      lastError = err instanceof Error ? err : new Error(String(err))
-      const retryable =
-        attempt < RETRY_DELAYS_MS.length &&
-        !(lastError.message.includes("rejected") || lastError.message.includes("empty passphrase"))
-      if (retryable) {
-        logger.warn(logEvent(options.label, "retry"), {
-          attempt: attempt + 1,
-          err: lastError.message,
-        })
-        await sleep(RETRY_DELAYS_MS[attempt]!)
-        continue
+      clearTimeout(timer)
+      const error = err instanceof Error ? err : new Error(String(err))
+      if (
+        error instanceof NonRetryableUnwrapError ||
+        (options.maxRetries !== undefined && attempt >= options.maxRetries)
+      ) {
+        logger.error(logEvent(options.label, "failed"), { err: error.message })
+        throw error
       }
-      break
+      logger.warn(logEvent(options.label, "retry"), {
+        attempt: attempt + 1,
+        err: error.message,
+      })
+      options.onRetry?.()
+      const delayIndex = Math.min(attempt, RETRY_DELAYS_MS.length - 1)
+      await sleep(RETRY_DELAYS_MS[delayIndex]!)
+    } finally {
+      clearTimeout(timer)
     }
   }
-
-  logger.error(logEvent(options.label, "failed"), { err: lastError?.message ?? "unknown" })
-  throw lastError ?? new Error(`${prefix} failed`)
 }

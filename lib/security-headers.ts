@@ -6,8 +6,9 @@ import type { NextResponse } from "next/server"
  * Single source of truth for defence-in-depth security headers.
  * Consumed two ways so coverage isn't matcher-dependent:
  *  - `applySecurityHeaders()` — proxy.ts, for routes it intercepts
- *  - `SECURITY_HEADERS` — next.config.ts `headers()`, for routes the proxy matcher
- *    excludes but that still serve app HTML/JSON (`/login`, `/denied`, `/manifest.json`)
+ *  - `SECURITY_HEADERS` — next.config.ts `headers()`, for routes the proxy excludes or
+ *    passes through untouched but that still serve app HTML/JSON (`/login`, `/denied`,
+ *    `/manifest.json`)
  *
  * `unsafe-inline` / `unsafe-eval` remain in `script-src` for Next.js production
  * hydration and framework runtime (investigated separately — nonce/hash migration

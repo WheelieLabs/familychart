@@ -12,7 +12,7 @@ Generated from `package-lock.json`. Regenerate with:
 node scripts/generate-third-party-notices.mjs
 ```
 
-Total production packages: 205
+Total production packages: 213
 
 ---
 ### @auth/core@0.41.3
@@ -237,7 +237,7 @@ _No bundled licence file found in package; see the SPDX identifier above._
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @isaacs/nonrecursive-glob-match@1.0.3
+### @isaacs/nonrecursive-glob-match@1.1.0
 
 - **Licence:** BlueOak-1.0.0
 
@@ -376,62 +376,134 @@ _No bundled licence file found in package; see the SPDX identifier above._
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/env@16.4.6
+### @next/env@16.5.1
 
 - **Licence:** MIT
 - **Author:** Next.js Team <support@vercel.com>
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/swc-darwin-arm64@16.4.6
+### @next/safe-image-optimization@0.0.5
+
+- **Licence:** MIT
+
+_No bundled licence file found in package; see the SPDX identifier above._
+
+### @next/safe-image-optimization-darwin-arm64@0.0.5
 
 - **Licence:** MIT (optional platform dependency)
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/swc-darwin-x64@16.4.6
+### @next/safe-image-optimization-darwin-x64@0.0.5
 
 - **Licence:** MIT (optional platform dependency)
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/swc-linux-arm64-gnu@16.4.6
+### @next/safe-image-optimization-freebsd-wasm@0.0.5
 
 - **Licence:** MIT (optional platform dependency)
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/swc-linux-arm64-musl@16.4.6
+### @next/safe-image-optimization-linux-arm64-gnu@0.0.5
 
 - **Licence:** MIT (optional platform dependency)
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/swc-linux-x64-gnu@16.4.6
+### @next/safe-image-optimization-linux-arm64-musl@0.0.5
 
 - **Licence:** MIT (optional platform dependency)
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/swc-linux-x64-musl@16.4.6
+### @next/safe-image-optimization-linux-riscv64-gnu@0.0.5
 
 - **Licence:** MIT (optional platform dependency)
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/swc-win32-arm64-msvc@16.4.6
+### @next/safe-image-optimization-linux-x64-gnu@0.0.5
 
 - **Licence:** MIT (optional platform dependency)
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/swc-win32-x64-msvc@16.4.6
+### @next/safe-image-optimization-linux-x64-musl@0.0.5
 
 - **Licence:** MIT (optional platform dependency)
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @noble/ciphers@1.3.0
+### @next/safe-image-optimization-webcontainers-wasm@0.0.5
+
+- **Licence:** MIT (optional platform dependency)
+
+_No bundled licence file found in package; see the SPDX identifier above._
+
+### @next/safe-image-optimization-win32-arm64-msvc@0.0.5
+
+- **Licence:** MIT (optional platform dependency)
+
+_No bundled licence file found in package; see the SPDX identifier above._
+
+### @next/safe-image-optimization-win32-x64-msvc@0.0.5
+
+- **Licence:** MIT (optional platform dependency)
+
+_No bundled licence file found in package; see the SPDX identifier above._
+
+### @next/swc-darwin-arm64@16.5.1
+
+- **Licence:** MIT (optional platform dependency)
+
+_No bundled licence file found in package; see the SPDX identifier above._
+
+### @next/swc-darwin-x64@16.5.1
+
+- **Licence:** MIT (optional platform dependency)
+
+_No bundled licence file found in package; see the SPDX identifier above._
+
+### @next/swc-linux-arm64-gnu@16.5.1
+
+- **Licence:** MIT (optional platform dependency)
+
+_No bundled licence file found in package; see the SPDX identifier above._
+
+### @next/swc-linux-arm64-musl@16.5.1
+
+- **Licence:** MIT (optional platform dependency)
+
+_No bundled licence file found in package; see the SPDX identifier above._
+
+### @next/swc-linux-x64-gnu@16.5.1
+
+- **Licence:** MIT (optional platform dependency)
+
+_No bundled licence file found in package; see the SPDX identifier above._
+
+### @next/swc-linux-x64-musl@16.5.1
+
+- **Licence:** MIT (optional platform dependency)
+
+_No bundled licence file found in package; see the SPDX identifier above._
+
+### @next/swc-win32-arm64-msvc@16.5.1
+
+- **Licence:** MIT (optional platform dependency)
+
+_No bundled licence file found in package; see the SPDX identifier above._
+
+### @next/swc-win32-x64-msvc@16.5.1
+
+- **Licence:** MIT (optional platform dependency)
+
+_No bundled licence file found in package; see the SPDX identifier above._
+
+### @noble/ciphers@2.5.0
 
 - **Licence:** MIT
 - **Author:** Paul Miller (https://paulmillr.com)
@@ -738,7 +810,7 @@ SOFTWARE.
 
 </details>
 
-### @playwright/test@1.65.1
+### @playwright/test@1.66.0
 
 - **Licence:** Apache-2.0
 - **Author:** Microsoft Corporation
@@ -987,7 +1059,7 @@ THE SOFTWARE.
 
 </details>
 
-### @swc/helpers@0.5.23
+### @swc/helpers@0.5.24
 
 - **Licence:** Apache-2.0
 - **Author:** 강동윤 <kdy1997.dev@gmail.com>
@@ -1201,7 +1273,7 @@ limitations under the License.
 
 </details>
 
-### @types/node@24.19.2
+### @types/node@24.19.5
 
 - **Licence:** MIT
 
@@ -1234,7 +1306,7 @@ MIT License
 
 </details>
 
-### @types/react@19.3.0
+### @types/react@19.3.3
 
 - **Licence:** MIT
 
@@ -1300,7 +1372,7 @@ MIT License
 
 </details>
 
-### @zip.js/zip.js@2.25.0
+### @zip.js/zip.js@2.25.1
 
 - **Licence:** BSD-3-Clause
 - **Author:** Gildas Lormeau
@@ -3235,7 +3307,7 @@ SOFTWARE.
 
 </details>
 
-### brotli@1.3.3
+### brotli@2.2.0
 
 - **Licence:** MIT
 - **Author:** Devon Govett <devongovett@gmail.com>
@@ -3778,37 +3850,6 @@ LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES
 OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
 WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
 ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-```
-
-</details>
-
-### clone@2.1.2
-
-- **Licence:** MIT
-- **Author:** Paul Vorbach <paul@vorba.ch> (http://paul.vorba.ch/)
-
-<details>
-<summary>Full licence text (LICENSE)</summary>
-
-```
-Copyright © 2011-2015 Paul Vorbach <paul@vorba.ch>
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of
-this software and associated documentation files (the “Software”), to deal in
-the Software without restriction, including without limitation the rights to
-use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software is furnished to do so,
-subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 </details>
@@ -4468,7 +4509,7 @@ Apache License
 
 </details>
 
-### dfa@1.2.0
+### dfa@2.0.0
 
 - **Licence:** MIT
 - **Author:** Devon Govett <devongovett@gmail.com>
@@ -5010,40 +5051,6 @@ Apache License
 
 </details>
 
-### fast-deep-equal@3.1.3
-
-- **Licence:** MIT
-- **Author:** Evgeny Poberezkin
-
-<details>
-<summary>Full licence text (LICENSE)</summary>
-
-```
-MIT License
-
-Copyright (c) 2017 Evgeny Poberezkin
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-</details>
-
 ### fast-fifo@1.3.2
 
 - **Licence:** MIT
@@ -5078,7 +5085,7 @@ THE SOFTWARE.
 
 </details>
 
-### fflate@0.8.3
+### fflate@0.8.4
 
 - **Licence:** MIT
 - **Author:** Arjun Barrett <arjunbarrett@gmail.com>
@@ -5119,12 +5126,39 @@ SOFTWARE.
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### fontkit@2.0.4
+### fontkit@3.0.0
 
 - **Licence:** MIT
 - **Author:** Devon Govett <devongovett@gmail.com>
 
-_No bundled licence file found in package; see the SPDX identifier above._
+<details>
+<summary>Full licence text (LICENSE)</summary>
+
+```
+MIT License
+
+Copyright (c) 2014-present Devon Govett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
 
 ### get-caller-file@2.0.5
 
@@ -5415,7 +5449,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 </details>
 
-### linebreak@1.1.0
+### linebreak@2.2.0
 
 - **Licence:** MIT
 - **Author:** Devon Govett <devongovett@gmail.com>
@@ -5481,7 +5515,7 @@ PERFORMANCE OF THIS SOFTWARE.
 
 </details>
 
-### minimatch@11.0.4
+### minimatch@11.0.13
 
 - **Licence:** BlueOak-1.0.0
 - **Author:** Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me)
@@ -5588,7 +5622,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 </details>
 
-### next@16.4.6
+### next@16.5.1
 
 - **Licence:** MIT
 
@@ -5675,7 +5709,7 @@ THE SOFTWARE.
 
 </details>
 
-### nodemailer@10.6.0
+### nodemailer@10.6.6
 
 - **Licence:** MIT-0
 - **Author:** Andris Reinman
@@ -5869,39 +5903,6 @@ _No bundled licence file found in package; see the SPDX identifier above._
 - **Author:** Sindre Sorhus
 
 _No bundled licence file found in package; see the SPDX identifier above._
-
-### pako@0.2.9
-
-- **Licence:** MIT
-
-<details>
-<summary>Full licence text (LICENSE)</summary>
-
-```
-(The MIT License)
-
-Copyright (C) 2014-2016 by Vitaly Puzrin
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-```
-
-</details>
 
 ### path-exists@4.0.0
 
@@ -6098,7 +6099,7 @@ Apache License
 
 </details>
 
-### pdfkit@0.20.2
+### pdfkit@0.21.0
 
 - **Licence:** MIT
 - **Author:** Devon Govett
@@ -6147,7 +6148,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 </details>
 
-### playwright@1.65.1
+### playwright@1.66.0
 
 - **Licence:** Apache-2.0
 - **Author:** Microsoft Corporation
@@ -6362,7 +6363,7 @@ Apache License
 
 </details>
 
-### playwright-core@1.65.1
+### playwright-core@1.66.0
 
 - **Licence:** Apache-2.0
 - **Author:** Microsoft Corporation
@@ -6577,9 +6578,9 @@ Apache License
 
 </details>
 
-### png-js@2.0.0
+### png-js@3.0.0
 
-- **Licence:** UNKNOWN
+- **Licence:** MIT
 - **Author:** Devon Govett
 
 <details>
@@ -6898,7 +6899,7 @@ SOFTWARE.
 
 </details>
 
-### read-excel-file@9.3.17
+### read-excel-file@9.3.26
 
 - **Licence:** MIT
 - **Author:** catamphetamine <purecatamphetamine@gmail.com>
@@ -7476,7 +7477,7 @@ ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### source-map-js@1.2.2
+### source-map-js@1.3.0
 
 - **Licence:** BSD-3-Clause
 - **Author:** Valentin 7rulnik Semirulnik <v7rulnik@gmail.com>
@@ -7911,64 +7912,11 @@ Apache License
 
 </details>
 
-### tiny-inflate@1.0.3
-
-- **Licence:** MIT
-- **Author:** Devon Govett <devongovett@gmail.com>
-
-<details>
-<summary>Full licence text (LICENSE)</summary>
-
-```
-MIT License
-
-Copyright (c) 2015-present Devon Govett
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-</details>
-
 ### tslib@2.8.1
 
-- **Licence:** 0BSD
-- **Author:** Microsoft Corp.
+- **Licence:** UNKNOWN (optional platform dependency)
 
-<details>
-<summary>Full licence text (LICENSE.txt)</summary>
-
-```
-Copyright (c) Microsoft Corporation.
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
-AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
-INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
-LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
-OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
-PERFORMANCE OF THIS SOFTWARE.
-```
-
-</details>
+_No bundled licence file found in package; see the SPDX identifier above._
 
 ### undici-types@7.24.6
 
@@ -8003,7 +7951,7 @@ SOFTWARE.
 
 </details>
 
-### unicode-properties@1.4.1
+### unicode-properties@2.0.2
 
 - **Licence:** MIT
 - **Author:** Devon Govett <devongovett@gmail.com>
@@ -8023,7 +7971,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 </details>
 
-### unicode-trie@2.0.0
+### unicode-trie@3.0.0
 
 - **Licence:** MIT
 - **Author:** Devon Govett <devongovett@gmail.com>

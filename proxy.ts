@@ -1,9 +1,14 @@
 import { auth } from "@/lib/auth"
 import { getDb } from "@/lib/db"
+import { keyserverWaitResponse } from "@/lib/encryption/keyserver-wait-response"
 import { localUserNeedsMfaEnrollment } from "@/lib/account/account-local-reauth"
 import { parseLocalAccountUid } from "@/lib/account/account-uid"
 import { loadLocalUserSessionRow } from "@/lib/local-user-session"
-import { isPageAllowedBeforeSetupComplete, isSessionExemptPage } from "@/lib/proxy-paths"
+import {
+  isAuthProxyExempt,
+  isPageAllowedBeforeSetupComplete,
+  isSessionExemptPage,
+} from "@/lib/proxy-paths"
 import { applySecurityHeaders } from "@/lib/security-headers"
 import { isSetupComplete } from "@/lib/setup-gate"
 import { NextResponse } from "next/server"
@@ -31,8 +36,9 @@ function isMfaEnrollmentAllowedPath(pathname: string): boolean {
 /**
  * Auth proxy for session + MFA-enrollment gates.
  *
- * `/api/setup/*` is excluded from the matcher (see `config.matcher` below). That
- * exclusion is a **setup-phase** invariant, not a pre-session free-for-all:
+ * `/api/setup/*` skips the auth proxy (see `isAuthProxyExempt` in `lib/proxy-paths.ts`;
+ * it is matched only for the key-server waiting page). That
+ * exemption is a **setup-phase** invariant, not a pre-session free-for-all:
  * every route under `/api/setup/` must enforce its own auth (typically
  * `requireAdmin()` → `resolveAuth()`), because proxy session/MFA checks do not
  * run for those paths. Keep the broad exclusion; do not assume proxy coverage
@@ -119,10 +125,22 @@ const authProxy = await auth(async req => {
   return applySecurityHeaders(NextResponse.next())
 })
 
-export default authProxy
+export default function proxy(...args: Parameters<typeof authProxy>) {
+  const waiting = keyserverWaitResponse()
+  if (waiting) return applySecurityHeaders(waiting)
+  if (isAuthProxyExempt(args[0].nextUrl.pathname)) return NextResponse.next()
+  return authProxy(...args)
+}
 
+/**
+ * `/api/health` stays out so the platform reads its own 503 JSON while waiting.
+ * `/mail-probe` stays out so the conformance suite can ask for one message
+ * without a session. It is not a product route.
+ * Paths that only need the waiting page are matched and then skip the auth proxy
+ * via `isAuthProxyExempt`.
+ */
 export const config = {
   matcher: [
-    "/((?!api/auth|api/setup|api/health|api/version|api/push/vapid-public-key|api/cron|api/restore/upload|login|denied|_next/static|_next/image|favicon.ico|manifest.json|icons|sw.js|sw-push.js|push-notification-actions.js|workbox-.*).*)"
+    "/((?!api/health|api/restore/upload|mail-probe|_next/static|_next/image|favicon.ico|manifest.json|icons|sw.js|sw-push.js|push-notification-actions.js|workbox-.*).*)"
   ]
 }

@@ -17,7 +17,7 @@ Explicit selector `FC_ENCRYPTION_MODE = none | env | keyserver`:
 | `env` | Self-host opt-in | `FC_DB_KEY` | `FC_FILE_KEY` | absent |
 | `keyserver` | Managed only | unwrap `DB_WRAPPED_KEY` | unwrap `FILE_WRAPPED_KEY` | required |
 
-Boot asserts per mode. A failed keyserver unwrap **halts** — never degrades to plaintext. Missing file key when mode ≠ `none` also **halts**. In `keyserver` mode, `DB_KEY_SERVER_URL` must use the `https://` scheme (fail-closed on plain `http://`).
+Boot asserts per mode. A retryable keyserver unwrap failure retries with capped exponential backoff indefinitely — never degrading to plaintext — while HTTP serves a `503` waiting response. Database and file-key acquisition continue in the background, and successful acquisition opens the database and marks the same process ready. Keyserver `401`, `403`, and `422` responses, empty passphrases, and invalid configuration are hard failures that halt immediately. Missing file key when mode ≠ `none` also **halts**. In `keyserver` mode, `DB_KEY_SERVER_URL` must use the `https://` scheme (fail-closed on plain `http://`).
 
 File cipher: AES-256-GCM with inline `FCE1` header (version byte + 12-byte nonce + ciphertext‖tag). Writes under an active mode always store `FCE1`. A file without that header is refused on read while encryption is active — it is not returned as plaintext, and boot does not encrypt it in place. The file key is **independent** of the DB key (separate rotation / blast radius). The key server can mint additional wraps for rotation without invalidating the existing one.
 

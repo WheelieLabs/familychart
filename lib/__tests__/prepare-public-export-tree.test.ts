@@ -45,11 +45,40 @@ describe("prepare-public-export-tree.mjs", () => {
     expect(existsSync(join(dir, "README.md"))).toBe(true)
   })
 
-  it("is a no-op when excluded paths are already absent", () => {
+  it("fails when a non-optional excluded path is missing", () => {
     const dir = makeTree()
-    execFileSync("rm", ["-rf", join(dir, "docs-internal"), join(dir, "release-message.txt")])
-    const output = runPrepare(dir)
-    expect(output).toContain("no excluded paths present")
+    execFileSync("rm", ["-rf", join(dir, "docs-internal")])
+    try {
+      runPrepare(dir)
+      throw new Error("expected failure")
+    } catch (err) {
+      expect((err as { stderr: Buffer }).stderr.toString()).toContain("docs-internal")
+    }
     expect(existsSync(join(dir, "README.md"))).toBe(true)
+  })
+
+  it("skips a missing excluded path marked optional", () => {
+    const dir = makeTree()
+    writeFileSync(
+      join(dir, "public-export-manifest.json"),
+      JSON.stringify({
+        paths: { "README.md": "public", "release-message.txt": { status: "excluded-scanned", label: "x", optional: true } },
+      }),
+    )
+    execFileSync("rm", ["-f", join(dir, "release-message.txt")])
+    expect(runPrepare(dir)).toContain("no excluded paths present")
+  })
+
+  it("refuses a path that escapes the root into a prefix-sharing sibling", () => {
+    const dir = makeTree()
+    const sibling = `${dir}-evil`
+    mkdirSync(sibling)
+    writeFileSync(join(sibling, "keep.txt"), "keep")
+    writeFileSync(
+      join(dir, "public-export-manifest.json"),
+      JSON.stringify({ paths: { [`../${dir.split("/").pop()}-evil`]: { status: "excluded", label: "x" } } }),
+    )
+    expect(() => runPrepare(dir)).toThrowError(/Command failed/)
+    expect(existsSync(join(sibling, "keep.txt"))).toBe(true)
   })
 })

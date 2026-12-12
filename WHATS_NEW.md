@@ -12,6 +12,18 @@ Versions before 1.0.0 were internal development releases, not public installs; t
 
 ---
 
+## [1.1.12] - 2026-12-13
+
+- Maintenance update: the web framework, spreadsheet import, PDF export and the email library are on their latest releases. Nothing changes in how the app looks or works.
+
+## [1.1.11] - 2026-11-30
+
+- Maintenance update for managed hosting. Nothing changes in how the app looks.
+
+## [1.1.10] - 2026-11-27
+
+- When the key server is unavailable, FamilyChart stays up and shows a waiting page instead of failing to start.
+
 ## [1.1.9] - 2026-11-19
 
 - Maintenance update: the database engine and the email library are on their latest releases. Nothing changes in how the app looks or works.

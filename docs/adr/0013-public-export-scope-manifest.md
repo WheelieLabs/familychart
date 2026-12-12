@@ -10,7 +10,7 @@
 
 1. **Allowlist manifest** — `public-export-manifest.json` at repo root classifies every top-level path as `"public"` or `{ "status": "excluded", "label": "..." }`. Granularity is top-level only; the label on an excluded entry is terse ("internal/proprietary — not exported") and never describes contents.
 2. **Fail-loud CI checks** — `scripts/check-public-export-manifest.mjs` diffs the actual top-level git tree against the manifest and exits non-zero on any unclassified path. `scripts/check-public-export-leaks.mjs` scans git-tracked files under `"public"` paths and exits non-zero on bare issue-number or cross-repo tracker references.
-3. **Gated at sync time, not PR time** — both checks run as the first steps of the `public/vN`-tag-triggered sync workflow that mirrors `public-main` to `WheelieLabs/familychart:main`; a failure aborts the sync before anything is pushed publicly. After the gates pass, `scripts/prepare-public-export-tree.mjs` deletes excluded top-level paths from the working tree so the orphan commit does not publish them. This is a hard technical gate on the one event that actually matters (crossing into public), and it doesn't depend on a paid-plan-only GitHub feature. A PR-time run of the same scripts on `public-main` can give early feedback but is advisory only, never required.
+3. **Gated at sync time, not PR time** — both checks run as the first steps of the `public/vN`-tag-triggered sync workflow that mirrors `public-main` to `WheelieLabs/familychart:main`; a failure aborts the sync before anything is pushed publicly. After the gates pass, `scripts/prepare-public-export-tree.mjs` deletes excluded top-level paths from the working tree so the public commit does not publish them. This is a hard technical gate on the one event that actually matters (crossing into public), and it doesn't depend on a paid-plan-only GitHub feature. A PR-time run of the same scripts on `public-main` can give early feedback but is advisory only, never required.
 
 ## Consequences
 
@@ -36,3 +36,7 @@ Added a third manifest status, `{ "status": "excluded-scanned", "label": "..." }
 - This ADR's own manifest + CI gates + excluded-path strip
 - The tag-triggered sync workflow that runs those steps
 - Maintainer runbook (not exported): `docs-internal/public-export-release.md`
+
+## Amendment: stale keys, link and secret scanning
+
+`check-public-export-manifest.mjs` also fails when any manifest key (top-level or nested) no longer matches a tracked path, so a renamed excluded file cannot silently lapse; an entry that may legitimately be absent (a maintainer-written file, or one present only on `public-main`) carries `"optional": true`. `check-public-export-leaks.mjs` additionally flags links into the dev repository, issue and pull-request URLs on any WheelieLabs repository, and known secret shapes; a line with `leak-scan-allow: <reason>` is exempt. `prepare-public-export-tree.mjs` fails, rather than skips, when a non-optional excluded path is missing, and contains paths with `path.relative`.

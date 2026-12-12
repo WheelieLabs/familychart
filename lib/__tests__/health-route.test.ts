@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import {
+  beginKeyserverBoot,
+  markKeyserverReady,
+} from "@/lib/encryption/keyserver-boot-state"
 
 const probeKeyserverHealth = vi.fn(async (): Promise<{ ok: boolean; error?: string }> => ({ ok: true }))
 const getEncryptionMode = vi.fn((): "none" | "env" | "keyserver" => "none")
@@ -37,6 +41,7 @@ describe("GET /api/health", () => {
   })
 
   afterEach(() => {
+    markKeyserverReady()
     vi.clearAllMocks()
   })
 
@@ -77,6 +82,24 @@ describe("GET /api/health", () => {
     const body = await res.json()
     expect(body).toEqual({ status: "ok", db: "connected", keyserver: "reachable" })
     expect(emitHealthyFromHealthcheck).toHaveBeenCalledOnce()
+  })
+
+  it("keyserver mode: 503 while boot waits, then 200 after unlock without a restart", async () => {
+    getEncryptionMode.mockReturnValue("keyserver")
+    beginKeyserverBoot()
+    const { GET } = await import("@/app/api/health/route")
+
+    const waiting = await GET()
+    expect(waiting.status).toBe(503)
+    expect(await waiting.json()).toEqual({
+      status: "degraded",
+      db: "connected",
+      keyserver: "unreachable",
+    })
+
+    markKeyserverReady()
+    const ready = await GET()
+    expect(ready.status).toBe(200)
   })
 
   it("keyserver mode, probe fails (unset URL): 503, no keyserver_detail, no error text", async () => {

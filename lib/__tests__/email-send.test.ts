@@ -46,6 +46,8 @@ describe("isOutboundEmailConfigured", () => {
     else process.env.FC_GRAPH_MAIL_CLIENT_SECRET = originalGraphSecret
     if (originalHostId === undefined) delete process.env.HOST_ID
     else process.env.HOST_ID = originalHostId
+    delete process.env.FC_MAIL_RELAY_ADDRESS
+    delete process.env.FC_MAIL_RELAY_TOKEN
     db?.close()
   })
 
@@ -55,6 +57,14 @@ describe("isOutboundEmailConfigured", () => {
     process.env.FC_GRAPH_MAIL_TENANT_ID = "t"
     process.env.FC_GRAPH_MAIL_CLIENT_ID = "c"
     process.env.FC_GRAPH_MAIL_CLIENT_SECRET = "s"
+    expect(isOutboundEmailConfigured(db)).toBe(true)
+  })
+
+  it("returns true when the mail relay is configured, without Graph mail creds", () => {
+    process.env.FC_PLATFORM_PROFILE = "managed"
+    delete process.env.FC_GRAPH_MAIL_TENANT_ID
+    process.env.FC_MAIL_RELAY_ADDRESS = "familychart@wheelielabs.com.au"
+    process.env.FC_MAIL_RELAY_TOKEN = "token"
     expect(isOutboundEmailConfigured(db)).toBe(true)
   })
 
@@ -90,10 +100,16 @@ describe("isOutboundEmailConfigured", () => {
 
 describe("buildTestEmail", () => {
   const originalProfile = process.env.FC_PLATFORM_PROFILE
+  const originalRelayAddress = process.env.FC_MAIL_RELAY_ADDRESS
+  const originalRelayToken = process.env.FC_MAIL_RELAY_TOKEN
 
   afterEach(() => {
     if (originalProfile === undefined) delete process.env.FC_PLATFORM_PROFILE
     else process.env.FC_PLATFORM_PROFILE = originalProfile
+    if (originalRelayAddress === undefined) delete process.env.FC_MAIL_RELAY_ADDRESS
+    else process.env.FC_MAIL_RELAY_ADDRESS = originalRelayAddress
+    if (originalRelayToken === undefined) delete process.env.FC_MAIL_RELAY_TOKEN
+    else process.env.FC_MAIL_RELAY_TOKEN = originalRelayToken
   })
 
   it("says SMTP is working, and renders HTML, on a self-hosted (non-managed) instance", () => {
@@ -107,8 +123,21 @@ describe("buildTestEmail", () => {
 
   it("says Graph mail is working on a managed instance", () => {
     process.env.FC_PLATFORM_PROFILE = "managed"
+    delete process.env.FC_MAIL_RELAY_ADDRESS
+    delete process.env.FC_MAIL_RELAY_TOKEN
     const mail = buildTestEmail()
     expect(mail.text).toBe("This is a test message from your managed FamilyChart instance. Graph mail is working.")
     expect(mail.html).toContain("Graph mail is working.")
+  })
+
+  it("says the message is a test through the platform mail relay when the relay is configured", () => {
+    process.env.FC_PLATFORM_PROFILE = "managed"
+    process.env.FC_MAIL_RELAY_ADDRESS = "familychart@wheelielabs.com.au"
+    process.env.FC_MAIL_RELAY_TOKEN = "token"
+    const mail = buildTestEmail()
+    expect(mail.text).toBe("This is a test message through the platform mail relay.")
+    expect(mail.html).toContain("This is a test message through the platform mail relay.")
+    expect(mail.text).not.toContain("Graph mail is working")
+    expect(mail.html).not.toContain("Graph mail is working")
   })
 })

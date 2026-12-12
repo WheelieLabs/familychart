@@ -34,6 +34,7 @@ describe("unwrapKeyFromKeyserver", () => {
     Object.keys(process.env).forEach((k) => delete process.env[k])
     Object.assign(process.env, originalEnv)
     vi.restoreAllMocks()
+    vi.useRealTimers()
   })
 
   it("throws when connection env is incomplete", async () => {
@@ -120,6 +121,67 @@ describe("unwrapKeyFromKeyserver", () => {
       }),
     ).resolves.toBe("after-retry")
     expect(fetcher).toHaveBeenCalledTimes(2)
+  })
+
+  it("retries transport errors even when their message contains rejected", async () => {
+    const fetcher = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("connection rejected by proxy"))
+      .mockResolvedValueOnce(jsonResponse(200, { passphrase: "after-retry" }))
+
+    await expect(
+      unwrapKeyFromKeyserver({
+        wrappedKey: "wrap",
+        label: "db",
+        fetcher,
+        sleep: noopSleep,
+      }),
+    ).resolves.toBe("after-retry")
+    expect(fetcher).toHaveBeenCalledTimes(2)
+  })
+
+  it("abandons an attempt the key server never answers, then retries", async () => {
+    vi.useFakeTimers()
+    const neverAnswers = (_url: string, init?: RequestInit) =>
+      new Promise<Response>((_resolve, reject) => {
+        init?.signal?.addEventListener("abort", () => reject(init.signal?.reason))
+      })
+    const fetcher = vi
+      .fn()
+      .mockImplementationOnce(neverAnswers)
+      .mockResolvedValueOnce(jsonResponse(200, { passphrase: "after-timeout" }))
+    const onRetry = vi.fn()
+
+    const result = unwrapKeyFromKeyserver({
+      wrappedKey: "wrap",
+      label: "db",
+      fetcher,
+      sleep: noopSleep,
+      onRetry,
+    })
+    await vi.advanceTimersByTimeAsync(5000)
+
+    await expect(result).resolves.toBe("after-timeout")
+    expect(onRetry).toHaveBeenCalledTimes(1)
+    expect(fetcher).toHaveBeenCalledTimes(2)
+  })
+
+  it("keeps retrying retryable failures until the key server succeeds", async () => {
+    const fetcher = vi.fn()
+    for (let attempt = 0; attempt < 8; attempt++) {
+      fetcher.mockResolvedValueOnce(jsonResponse(503, "busy"))
+    }
+    fetcher.mockResolvedValueOnce(jsonResponse(200, { passphrase: "eventually-ready" }))
+
+    await expect(
+      unwrapKeyFromKeyserver({
+        wrappedKey: "wrap",
+        label: "db",
+        fetcher,
+        sleep: noopSleep,
+      }),
+    ).resolves.toBe("eventually-ready")
+    expect(fetcher).toHaveBeenCalledTimes(9)
   })
 
   it("does not retry empty passphrase", async () => {

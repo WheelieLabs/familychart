@@ -8,6 +8,12 @@ const DB_KEY_SYMBOL = Symbol.for("familychart.dbKey")
 
 type GlobalWithDbKey = typeof globalThis & { [key: symbol]: string | undefined }
 
+export interface DbKeyAcquisitionOptions {
+  onRetry?: () => void
+  /** Bound the key-server wait for one-shot commands; boot leaves it unset. */
+  maxRetries?: number
+}
+
 function globalStore(): GlobalWithDbKey {
   return globalThis as GlobalWithDbKey
 }
@@ -34,12 +40,17 @@ export function hasDbKey(): boolean {
   return Boolean(globalStore()[DB_KEY_SYMBOL])
 }
 
-async function unwrapDbKeyFromKeyserver(): Promise<string> {
+async function unwrapDbKeyFromKeyserver(options?: DbKeyAcquisitionOptions): Promise<string> {
   const wrappedKey = process.env.DB_WRAPPED_KEY?.trim()
   if (!wrappedKey) {
     throw new Error("keyserver mode requires DB_WRAPPED_KEY")
   }
-  return unwrapKeyFromKeyserver({ wrappedKey, label: "db" })
+  return unwrapKeyFromKeyserver({
+    wrappedKey,
+    label: "db",
+    onRetry: options?.onRetry,
+    maxRetries: options?.maxRetries,
+  })
 }
 
 function resolveEnvKey(): string {
@@ -50,7 +61,10 @@ function resolveEnvKey(): string {
   return key
 }
 
-async function acquireForMode(mode: EncryptionMode): Promise<void> {
+async function acquireForMode(
+  mode: EncryptionMode,
+  options?: DbKeyAcquisitionOptions,
+): Promise<void> {
   switch (mode) {
     case "none":
       clearDbKey()
@@ -59,7 +73,7 @@ async function acquireForMode(mode: EncryptionMode): Promise<void> {
       storeDbKey(resolveEnvKey())
       return
     case "keyserver":
-      storeDbKey(await unwrapDbKeyFromKeyserver())
+      storeDbKey(await unwrapDbKeyFromKeyserver(options))
       return
   }
 }
@@ -68,14 +82,14 @@ async function acquireForMode(mode: EncryptionMode): Promise<void> {
  * Acquire the database passphrase at Node boot. Fail-closed on any error in
  * encryption-active modes.
  */
-export async function acquireDbKey(): Promise<void> {
+export async function acquireDbKey(options?: DbKeyAcquisitionOptions): Promise<void> {
   const mode = getEncryptionMode()
   if (!encryptionActive(mode)) {
     clearDbKey()
     logger.info("db_key_acquired", { mode: "none" })
     return
   }
-  await acquireForMode(mode)
+  await acquireForMode(mode, options)
   // Never log the passphrase — mode only.
   logger.info("db_key_acquired", { mode })
 }
