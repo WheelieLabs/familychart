@@ -1,7 +1,7 @@
 import { spawn, type ChildProcess } from "node:child_process"
 import { join } from "node:path"
 
-export const PORT = 4100
+export const PORT = Number(process.env.FC_UI_PORT ?? 4100)
 // 127.0.0.1, not localhost: some networks (WSL) are slow to fall back from IPv6.
 export const BASE_URL = `http://127.0.0.1:${PORT}`
 

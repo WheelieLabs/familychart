@@ -237,7 +237,7 @@ _No bundled licence file found in package; see the SPDX identifier above._
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @isaacs/nonrecursive-glob-match@1.1.0
+### @isaacs/nonrecursive-glob-match@1.1.9
 
 - **Licence:** BlueOak-1.0.0
 
@@ -376,7 +376,7 @@ _No bundled licence file found in package; see the SPDX identifier above._
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/env@16.5.1
+### @next/env@16.5.3
 
 - **Licence:** MIT
 - **Author:** Next.js Team <support@vercel.com>
@@ -455,49 +455,49 @@ _No bundled licence file found in package; see the SPDX identifier above._
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/swc-darwin-arm64@16.5.1
+### @next/swc-darwin-arm64@16.5.3
 
 - **Licence:** MIT (optional platform dependency)
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/swc-darwin-x64@16.5.1
+### @next/swc-darwin-x64@16.5.3
 
 - **Licence:** MIT (optional platform dependency)
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/swc-linux-arm64-gnu@16.5.1
+### @next/swc-linux-arm64-gnu@16.5.3
 
 - **Licence:** MIT (optional platform dependency)
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/swc-linux-arm64-musl@16.5.1
+### @next/swc-linux-arm64-musl@16.5.3
 
 - **Licence:** MIT (optional platform dependency)
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/swc-linux-x64-gnu@16.5.1
+### @next/swc-linux-x64-gnu@16.5.3
 
 - **Licence:** MIT (optional platform dependency)
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/swc-linux-x64-musl@16.5.1
+### @next/swc-linux-x64-musl@16.5.3
 
 - **Licence:** MIT (optional platform dependency)
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/swc-win32-arm64-msvc@16.5.1
+### @next/swc-win32-arm64-msvc@16.5.3
 
 - **Licence:** MIT (optional platform dependency)
 
 _No bundled licence file found in package; see the SPDX identifier above._
 
-### @next/swc-win32-x64-msvc@16.5.1
+### @next/swc-win32-x64-msvc@16.5.3
 
 - **Licence:** MIT (optional platform dependency)
 
@@ -810,7 +810,7 @@ SOFTWARE.
 
 </details>
 
-### @playwright/test@1.66.0
+### @playwright/test@1.66.1
 
 - **Licence:** Apache-2.0
 - **Author:** Microsoft Corporation
@@ -1306,7 +1306,7 @@ MIT License
 
 </details>
 
-### @types/react@19.3.3
+### @types/react@19.3.4
 
 - **Licence:** MIT
 
@@ -1372,7 +1372,7 @@ MIT License
 
 </details>
 
-### @zip.js/zip.js@2.25.1
+### @zip.js/zip.js@2.28.0
 
 - **Licence:** BSD-3-Clause
 - **Author:** Gildas Lormeau
@@ -5622,7 +5622,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 </details>
 
-### next@16.5.1
+### next@16.5.3
 
 - **Licence:** MIT
 
@@ -5709,7 +5709,7 @@ THE SOFTWARE.
 
 </details>
 
-### nodemailer@10.6.6
+### nodemailer@10.6.10
 
 - **Licence:** MIT-0
 - **Author:** Andris Reinman
@@ -6148,7 +6148,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 </details>
 
-### playwright@1.66.0
+### playwright@1.66.1
 
 - **Licence:** Apache-2.0
 - **Author:** Microsoft Corporation
@@ -6363,7 +6363,7 @@ Apache License
 
 </details>
 
-### playwright-core@1.66.0
+### playwright-core@1.66.1
 
 - **Licence:** Apache-2.0
 - **Author:** Microsoft Corporation
@@ -6899,7 +6899,7 @@ SOFTWARE.
 
 </details>
 
-### read-excel-file@9.3.26
+### read-excel-file@9.3.31
 
 - **Licence:** MIT
 - **Author:** catamphetamine <purecatamphetamine@gmail.com>
@@ -7370,7 +7370,7 @@ SOFTWARE.
 
 </details>
 
-### saxen@11.2.0
+### saxen@12.1.0
 
 - **Licence:** MIT
 - **Author:** Nico Rehwaldt
@@ -7437,9 +7437,9 @@ SOFTWARE.
 
 </details>
 
-### semver@7.8.5
+### semver@7.8.6
 
-- **Licence:** UNKNOWN (optional platform dependency)
+- **Licence:** ISC (optional platform dependency)
 
 _No bundled licence file found in package; see the SPDX identifier above._
 

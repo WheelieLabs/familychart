@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # familychart-dev uses its self-hosted runners; the public mirror stays on GitHub-hosted ones.
+    runs-on: ${{ github.repository == 'WheelieLabs/familychart-dev' && fromJSON('["self-hosted","wpd"]') || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v6
 
@@ -20,6 +21,7 @@ jobs:
           node-version: 24
 
       - name: Cache npm store
+        if: runner.environment == 'github-hosted'
         uses: actions/cache@v4
         with:
           path: ~/.npm
@@ -46,9 +48,13 @@ jobs:
 
   build-amd64:
     needs: test
-    runs-on: ubuntu-latest
+    # familychart-dev uses its self-hosted runners; the public mirror stays on GitHub-hosted ones.
+    runs-on: ${{ github.repository == 'WheelieLabs/familychart-dev' && fromJSON('["self-hosted","wpd"]') || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v6
+
+      - name: Keep registry logins out of the runner user's home
+        run: echo "DOCKER_CONFIG=$(mktemp -d "$RUNNER_TEMP/docker.XXXXXX")" >> "$GITHUB_ENV"
 
       - name: Login to GHCR
         uses: docker/login-action@v4
@@ -76,9 +82,13 @@ jobs:
 
   build-arm64:
     needs: test
-    runs-on: ubuntu-latest
+    # familychart-dev uses its self-hosted runners; the public mirror stays on GitHub-hosted ones.
+    runs-on: ${{ github.repository == 'WheelieLabs/familychart-dev' && fromJSON('["self-hosted","wpd"]') || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v6
+
+      - name: Keep registry logins out of the runner user's home
+        run: echo "DOCKER_CONFIG=$(mktemp -d "$RUNNER_TEMP/docker.XXXXXX")" >> "$GITHUB_ENV"
 
       - name: Login to GHCR
         uses: docker/login-action@v4
@@ -106,8 +116,12 @@ jobs:
 
   merge:
     needs: [build-amd64, build-arm64]
-    runs-on: ubuntu-latest
+    # familychart-dev uses its self-hosted runners; the public mirror stays on GitHub-hosted ones.
+    runs-on: ${{ github.repository == 'WheelieLabs/familychart-dev' && fromJSON('["self-hosted","wpd"]') || 'ubuntu-latest' }}
     steps:
+      - name: Keep registry logins out of the runner user's home
+        run: echo "DOCKER_CONFIG=$(mktemp -d "$RUNNER_TEMP/docker.XXXXXX")" >> "$GITHUB_ENV"
+
       - name: Login to GHCR
         uses: docker/login-action@v4
         with:

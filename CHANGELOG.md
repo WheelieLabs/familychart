@@ -6,6 +6,11 @@ User-facing release notes for the in-app What's New screen live in [`WHATS_NEW.m
 
 ---
 
+## [1.1.13] - 2026-12-22
+
+### Changed
+- Dependencies: `next` and `eslint-config-next` 16.5.1 to 16.5.3, `nodemailer` 10.6.6 to 10.6.10 (dependency and override moved together), `read-excel-file` 9.3.26 to 9.3.31, `@zip.js/zip.js` 2.25.1 to 2.28.0. Transitive `semver` moved to patched releases, clearing a moderate ReDoS advisory. Dev dependencies moved with them: `@playwright/test` 1.66.0 to 1.66.1, `@types/react` 19.3.3 to 19.3.4, `jsdom` 31.2.0 to 31.3.0, `typescript-eslint` 8.75.0 to 8.77.0, `typescript` (native) 7.0.2 to 7.1.2.
+
 ## [1.1.12] - 2026-12-13
 
 ### Changed

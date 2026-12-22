@@ -12,6 +12,10 @@ Versions before 1.0.0 were internal development releases, not public installs; t
 
 ---
 
+## [1.1.13] - 2026-12-22
+
+- Maintenance update: the web framework, spreadsheet and file import, and the email library are on their latest releases. Nothing changes in how the app looks or works.
+
 ## [1.1.12] - 2026-12-13
 
 - Maintenance update: the web framework, spreadsheet import, PDF export and the email library are on their latest releases. Nothing changes in how the app looks or works.
