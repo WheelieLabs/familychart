@@ -27,7 +27,7 @@
   },
   "dependencies": {
     "@types/web-push": "^3.6.4",
-    "@zip.js/zip.js": "^2.28.0",
+    "@zip.js/zip.js": "^2.29.0",
     "archiver": "^8.0.0",
     "bcryptjs": "^3.0.3",
     "better-sqlite3-multiple-ciphers": "^13.2.0",
@@ -40,8 +40,8 @@
     "qrcode": "^1.5.4",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "react-easy-crop": "^6.2.5",
-    "read-excel-file": "^9.3.31",
+    "react-easy-crop": "^6.3.0",
+    "read-excel-file": "^9.3.32",
     "web-push": "^4.0.0"
   },
   "overrides": {
@@ -75,7 +75,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.3",
-    "eslint-plugin-react-x": "^5.30.9",
+    "eslint-plugin-react-x": "^5.30.10",
     "espree": "^11.2.0",
     "jsdom": "^31.3.0",
     "postcss": "^8.5.35",
